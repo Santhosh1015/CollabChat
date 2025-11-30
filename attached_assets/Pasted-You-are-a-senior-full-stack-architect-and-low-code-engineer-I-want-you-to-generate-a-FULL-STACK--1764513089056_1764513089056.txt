@@ -1,0 +1,153 @@
+You are a senior full-stack architect and low-code engineer.
+
+I want you to generate a FULL STACK COLLABORATIVE AI CHATBOT APPLICATION similar to ChatGPT but with MULTI-USER COLLABORATION.
+
+Tech stack:
+
+* Backend: Spring Boot (Java)
+* Frontend: React (Vite or CRA)
+* Database: MongoDB
+* AI: Google Gemini API
+* Auth: Google OAuth (Google Sign-In)
+* Real-time: WebSocket / Socket.IO
+* Style: Simple black & white modern UI
+
+The application requirements are:
+
+1. PURPOSE
+   Create a chatbot web application like ChatGPT where:
+
+* Multiple users can join the same chat room using their Google account
+* All users can see messages in real time
+* Messages can be sent both to:
+  a) Friends in the room
+  b) Gemini AI Model
+
+2. MAIN FEATURES
+
+* Google Login (OAuth)
+* Create / Join Chat Rooms (Room Code)
+* Real-Time Chat (WebSocket)
+* Gemini AI integration in every chat room
+* Saved chat history in MongoDB
+* Friend collaboration (same room, shared chat)
+* AI button → sends last message to Gemini & response appears for all
+* Admin can remove users from room
+* Message timestamps & user names
+* Online users list
+* Logout
+
+3. BACKEND – SPRING BOOT REQUIREMENTS
+
+Generate Spring Boot code with:
+
+* Dependencies:
+
+  * Spring Web
+  * Spring Security
+  * Spring Data MongoDB
+  * WebSocket
+  * Lombok
+  * Google OAuth
+  * WebClient (for Gemini)
+
+* Models:
+
+  * User (id, name, email, imageUrl)
+  * ChatRoom (roomId, roomName, members)
+  * Message (roomId, senderName, content, timestamp, isAI)
+
+* Controllers:
+
+  * AuthController
+  * RoomController
+  * MessageController
+  * GeminiController
+  * WebSocketController
+
+* WebSocket:
+
+  * Endpoint: /chat
+  * Broker: /topic/{roomId}
+  * User typing & message broadcast
+
+* Gemini Service:
+  Use REST API call to Gemini:
+  [https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=YOUR_API_KEY](https://generativelanguage.googleapis.com/v1/models/gemini-pro:generateContent?key=YOUR_API_KEY)
+
+Service logic should:
+
+* Take last few messages as context
+* Send them to Gemini
+* Return the AI response to same room
+
+4. FRONTEND – REACT REQUIREMENTS
+
+Create React app with:
+
+Pages:
+
+* Login.jsx
+* Dashboard.jsx
+* CreateRoom.jsx
+* JoinRoom.jsx
+* ChatRoom.jsx
+
+Components:
+
+* ChatBox
+* MessageCard
+* OnlineUsers
+* Sidebar
+* AIBtn
+
+Features:
+
+* Google Sign-In (Firebase or Google OAuth)
+* Create / Join room with code
+* Real-time messaging using WebSocket
+* Button: "Ask AI (Gemini)"
+* Show AI messages in different style color
+* Simple black + white UI theme
+* Responsive layout (Desktop + Mobile)
+
+5. DATABASE – MONGODB
+
+Collections:
+
+* users
+* rooms
+* messages
+
+Save:
+
+* All messages with timestamps
+* Users in each room
+* Chat history per room
+
+6. LOW CODE ENHANCEMENT
+
+Generate it in a low-code friendly way:
+
+* Use reusable components
+* Keep config in .env
+* Clear folder structure
+* Ready for deployment
+
+7. OUTPUT FORMAT
+
+Give me the following in order:
+
+1. Project architecture diagram (text)
+2. Folder Structures (backend + frontend)
+3. Spring Boot code (models, controllers, services, websockets, config)
+4. React code (pages + components)
+5. MongoDB schema
+6. Gemini API integration code
+7. Google OAuth setup
+8. How to run the project step-by-step
+9. Extra ideas to mention in resume
+
+Important: Make the app production ready, clean, and scalable.
+
+Also add: AI in group chat, private chat option, and message search feature.
